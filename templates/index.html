@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy reveal">
+    <div class="eyebrow"><span class="pulse-dot"></span> FEEDBACK, MADE MEANINGFUL</div>
+    <h1>Listen better.<br><span class="gradient-text">Grow smarter.</span></h1>
+    <p class="hero-lead">Create beautiful surveys, collect honest feedback, and turn every response into a clearer next step.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('register') }}">Start collecting <span>↗</span></a><a class="btn btn-ghost" href="#surveys">Explore surveys <span>↓</span></a></div>
+    <div class="trust-line"><div class="avatar-stack"><i>J</i><i>A</i><i>M</i><i>+</i></div><span>Simple tools for better conversations</span></div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+    <div class="floating-card card-top"><span class="mini-icon">✦</span><div><b>Feedback received</b><small>Your voice matters</small></div><strong>+24%</strong></div>
+    <div class="survey-preview">
+      <div class="preview-head"><span class="preview-label">QUICK PULSE</span><span class="preview-dots">•••</span></div>
+      <h3>How was your experience?</h3><p>Your feedback helps us improve.</p>
+      <div class="rating-row"><span>★</span><span>★</span><span>★</span><span>★</span><span class="muted-star">★</span></div>
+      <div class="preview-line"></div><div class="preview-line short"></div>
+      <div class="preview-submit">Share feedback <span>→</span></div>
+    </div>
+    <div class="floating-card card-bottom"><span class="chart-icon">▥</span><div><b>Insights at a glance</b><small>Responses are adding up</small></div></div>
+  </div>
+</section>
+<section class="stats-strip">
+  <div><strong>01</strong><span>Create a survey</span></div><div><strong>02</strong><span>Share with people</span></div><div><strong>03</strong><span>Understand results</span></div>
+</section>
+<section class="section" id="surveys">
+  <div class="section-heading"><div><div class="eyebrow">OPEN TO EVERYONE</div><h2>Explore live surveys</h2></div><p>Have a minute? Your perspective can make a difference.</p></div>
+  <div class="survey-grid">
+    {% for survey in surveys %}
+    <article class="survey-card reveal"><div class="card-icon">✳</div><div class="card-meta"><span>COMMUNITY SURVEY</span><span>{{ survey.response_count }} responses</span></div><h3>{{ survey.title }}</h3><p>{{ survey.description or 'Share your thoughts and help shape what comes next.' }}</p><a class="text-link" href="{{ url_for('survey', sid=survey.id) }}">Take this survey <span>↗</span></a></article>
+    {% else %}
+    <div class="empty-state"><div class="empty-symbol">✦</div><h3>No live surveys just yet</h3><p>New surveys will appear here when they are published.</p><a href="{{ url_for('login') }}" class="text-link">Admin sign in →</a></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="bottom-cta"><div><div class="eyebrow">YOUR QUESTIONS, YOUR INSIGHTS</div><h2>Make every opinion count.</h2></div><a class="btn btn-light" href="{{ url_for('register') }}">Create your account <span>↗</span></a></section>
+{% endblock %}

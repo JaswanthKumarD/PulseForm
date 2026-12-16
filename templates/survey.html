@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}{{ survey.title }} — PulseForm{% endblock %}{% block content %}
+<section class="survey-form-wrap"><div class="survey-form-intro"><div class="eyebrow"><span class="pulse-dot"></span> YOUR VOICE MATTERS</div><h1>{{ survey.title }}</h1><p>{{ survey.description or 'Thank you for taking a moment to share your thoughts.' }}</p><div class="progress-track"><span id="progressBar"></span></div><small id="progressText">A few thoughtful answers go a long way</small></div>
+<form method="post" class="panel response-form" id="responseForm"><div class="form-two"><label>Your name<input name="respondent_name" value="{{ current_user or '' }}" placeholder="Your name"></label><label>Email<input name="respondent_email" type="email" placeholder="you@example.com"></label></div>
+{% for q in questions %}{% set qindex = loop.index0 %}<div class="question-block"><span class="question-number">QUESTION {{ '%02d'|format(loop.index) }}</span><label>{{ q.label }}
+{% if q.type=='text' %}<input class="answer-input" name="q{{ qindex }}" {% if q.required %}required{% endif %} placeholder="Type your answer">
+{% elif q.type=='email' %}<input class="answer-input" type="email" name="q{{ qindex }}" {% if q.required %}required{% endif %} placeholder="name@example.com">
+{% elif q.type=='date' %}<input class="answer-input" type="date" name="q{{ qindex }}" {% if q.required %}required{% endif %}>
+{% elif q.type=='rating' %}<select class="answer-input" name="q{{ qindex }}" {% if q.required %}required{% endif %}><option value="">Choose rating</option>{% for n in range(1,6) %}<option value="{{ n }}">{{ n }} star{{ 's' if n>1 else '' }}</option>{% endfor %}</select>
+{% elif q.type=='radio' %}<div class="choice-list">{% for op in q.options %}<label class="choice-option"><input type="radio" name="q{{ qindex }}" value="{{ op }}" {% if q.required %}required{% endif %}>{{ op }}</label>{% endfor %}</div>
+{% elif q.type=='checkbox' %}<div class="choice-list">{% for op in q.options %}<label class="choice-option"><input type="checkbox" name="q{{ qindex }}" value="{{ op }}">{{ op }}</label>{% endfor %}</div>
+{% elif q.type=='dropdown' %}<select class="answer-input" name="q{{ qindex }}" {% if q.required %}required{% endif %}><option value="">Select an option</option>{% for op in q.options %}<option value="{{ op }}">{{ op }}</option>{% endfor %}</select>
+{% else %}<textarea class="answer-input" name="q{{ qindex }}" rows="3" {% if q.required %}required{% endif %} placeholder="Type your answer..."></textarea>{% endif %}
+</label></div>{% endfor %}
+<div class="question-block"><span class="question-number">OVERALL RATING · OPTIONAL</span><label>How would you rate your experience?</label><div class="star-picker">{% for n in range(1,6) %}<input type="radio" id="star{{ n }}" name="overall_rating" value="{{ n }}"><label for="star{{ n }}">★</label>{% endfor %}</div></div>
+<button class="btn btn-primary full-btn" type="submit">Submit my feedback ↗</button><p class="privacy-note">Thank you for sharing your feedback.</p></form></section>{% endblock %}

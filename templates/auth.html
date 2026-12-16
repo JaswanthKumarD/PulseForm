@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Sign in' }} — PulseForm{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-aside"><div class="eyebrow">WELCOME TO PULSEFORM</div><h1>{{ 'A better way to' if mode=='register' else 'Good to see' }}<br><span class="gradient-text">{{ 'be heard.' if mode=='register' else 'you again.' }}</span></h1><p>Thoughtful feedback starts with a simple conversation.</p><div class="auth-decoration">✳</div></div>
+<div class="auth-card"><div class="eyebrow">{{ 'JOIN THE COMMUNITY' if mode=='register' else 'YOUR WORKSPACE AWAITS' }}</div><h2>{{ 'Create an account' if mode=='register' else 'Sign in' }}</h2><p class="muted">{{ 'It only takes a moment to get started.' if mode=='register' else 'Enter your details to continue.' }}</p>
+<form method="post" class="form-stack">
+{% if mode=='register' %}<label>Your name<input name="name" placeholder="e.g. Jaswanth Kumar" required></label>{% endif %}
+<label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+<label>Password<input name="password" type="password" placeholder="At least 6 characters" minlength="6" required></label>
+<button class="btn btn-primary full-btn" type="submit">{{ 'Create account' if mode=='register' else 'Sign in' }} <span>→</span></button>
+</form><p class="auth-switch">{% if mode=='register' %}Already have an account? <a href="{{ url_for('login') }}">Sign in</a>{% else %}New to PulseForm? <a href="{{ url_for('register') }}">Create account</a>{% endif %}</p>
+</div></section>{% endblock %}

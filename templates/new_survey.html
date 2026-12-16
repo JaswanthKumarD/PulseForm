@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% block title %}Create survey — PulseForm{% endblock %}{% block content %}
+<section class="form-page"><a class="back-link" href="{{ url_for('admin_dashboard') }}">← Dashboard</a><div class="eyebrow">BUILD A CONVERSATION</div><h1>Create a <span class="gradient-text">new survey.</span></h1>
+<form method="post" id="builderForm" class="panel create-form">
+<label>Survey title<input name="title" required placeholder="Customer experience survey"></label>
+<label>Short description<textarea name="description" rows="3" placeholder="Why does this feedback matter?"></textarea></label>
+<div class="builder-head"><div><h2>Questions</h2><p class="muted">Choose a question type for every item.</p></div><button class="btn btn-ghost" id="addQuestion" type="button">＋ Add question</button></div>
+<div id="questionList" class="question-builder"></div><input type="hidden" name="questions_json" id="questionsJson">
+<button class="btn btn-primary" type="submit">Publish survey ↗</button>
+</form></section>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+ const list=document.getElementById('questionList'),hidden=document.getElementById('questionsJson');
+ let qs=[{label:'How would you rate your overall experience?',type:'rating',required:true,options:[]},{label:'What could we improve?',type:'paragraph',required:false,options:[]}];
+ const types=[['text','Short answer'],['paragraph','Long answer'],['radio','Multiple choice'],['checkbox','Checkboxes'],['dropdown','Dropdown'],['rating','Star rating'],['date','Date'],['email','Email']];
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function draw(){list.innerHTML='';qs.forEach((q,i)=>{
+  const el=document.createElement('div');el.className='builder-question';
+  el.innerHTML=`<div class="builder-question-top"><b>QUESTION ${String(i+1).padStart(2,'0')}</b><button type="button" class="remove-question">Remove ×</button></div>
+  <label>Question text<input class="q-label" value="${esc(q.label)}" required placeholder="Enter question"></label>
+  <div class="builder-controls"><label>Answer type<select class="q-type">${types.map(t=>`<option value="${t[0]}" ${q.type===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></label><label class="required-toggle"><input type="checkbox" class="q-required" ${q.required?'checked':''}> Required</label></div>
+  <div class="options-wrap" ${['radio','checkbox','dropdown'].includes(q.type)?'':'hidden'}><label>Options <small>One option per line</small><textarea class="q-options" rows="3">${esc((q.options||[]).join('\n'))}</textarea></label></div>`;
+  el.querySelector('.q-label').oninput=e=>q.label=e.target.value;
+  el.querySelector('.q-type').onchange=e=>{q.type=e.target.value;draw()};
+  el.querySelector('.q-required').onchange=e=>q.required=e.target.checked;
+  const opt=el.querySelector('.q-options');if(opt)opt.oninput=e=>q.options=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  el.querySelector('.remove-question').onclick=()=>{qs.splice(i,1);draw()};
+  list.appendChild(el);
+ });hidden.value=JSON.stringify(qs)}
+ document.getElementById('addQuestion').onclick=()=>{qs.push({label:'',type:'text',required:true,options:[]});draw()};
+ document.getElementById('builderForm').onsubmit=e=>{if(!qs.length){e.preventDefault();alert('Add at least one question');return}
+ for(const q of qs){if(!q.label.trim()){e.preventDefault();alert('Enter every question');return}if(['radio','checkbox','dropdown'].includes(q.type)&&!(q.options||[]).length){e.preventDefault();alert('Add answer options for '+q.label);return}}hidden.value=JSON.stringify(qs)};
+ draw();
+});
+</script>{% endblock %}
